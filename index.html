@@ -534,7 +534,7 @@ kit.scene('governanca', {
     const X = [150, 780, 1410], Y = [290, 610];
     this.pos = B.map((_, i) => i < 3 ? [X[i], Y[0]] : [X[5 - i], Y[1]]);
     this.B = B;
-    const d = 'M330 360 H1590 A150 150 0 0 1 1740 510 V530 A150 150 0 0 1 1590 680 H330 A150 150 0 0 1 180 530 V510 A150 150 0 0 1 330 360 Z';
+    const d = 'M330 360 H1590 A150 150 0 0 1 1740 510 V530 A150 150 0 0 1 1590 680 H330';
     this.motes = W.motes(kit, 24, 121);
     kit.stage.append(kit.h('<div class="ground"><div class="cam governanca-cam">' + W.backdrop(kit, { x: 960, y: 520, size: 1900, glow: 0.35, floor: false }) + this.motes.markup +
       '<svg class="art" viewBox="0 0 1920 1080"><path class="governanca-loop" d="' + d + '" pathLength="1" style="fill:none;stroke:var(--deep);stroke-width:2;stroke-dasharray:1"/>' +
@@ -564,9 +564,9 @@ kit.scene('governanca', {
       W.up(kit, c, t, 2.0 + i * 0.6, 0.7);
     });
     this.ps.forEach((p, k) => {
-      const L = ((((t - 2.6) * 0.07 + k / 3) % 1) + 1) % 1 * this.len, pt = this.path.getPointAtLength(L);
+      const u = ((((t - 2.6) * 0.07 + k / 3) % 1) + 1) % 1, pt = this.path.getPointAtLength(u * this.len);
       p.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ')');
-      p.style.opacity = (0.9 * eo(seg(t, 2.6, 3.4))).toFixed(3);
+      p.style.opacity = (0.9 * eo(seg(t, 2.6, 3.4)) * Math.min(1, u * 10, (1 - u) * 10)).toFixed(3);
     });
   },
 });
